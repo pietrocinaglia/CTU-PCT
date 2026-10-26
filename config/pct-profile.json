@@ -1,0 +1,15 @@
+{
+  "id": "sicid-ctu-v0.3-xsd-required",
+  "label": "SICID CTU — validazione XSD obbligatoria",
+  "rootElement": "DepositoSemplice",
+  "professionalNamespace": "http://schemi.processotelematico.giustizia.it/sicid/professionista/v2",
+  "eventsNamespace": "http://schemi.processotelematico.giustizia.it/eventi/professionista",
+  "actsNamespace": "http://schemi.processotelematico.giustizia.it/tipi/atti/v7",
+  "depositEvent": "depositoPerizia",
+  "encryption": "AES-256-CBC",
+  "maxEnvelopeBytes": 62914560,
+  "catalogMode": "demo",
+  "signatureProvider": "aruba-arss-simulated",
+  "notes": "Generazione candidata sicid/professionista/v2. Richiede gli XSD PST importati e la validazione positiva del contenuto effettivamente firmato. La verifica locale non attesta accettazione PST, qualificazione della firma o validità della catena.",
+  "schemaRequired": true
+}

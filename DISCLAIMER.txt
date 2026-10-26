@@ -1,0 +1,17 @@
+CTU PCT — Avvertenze d’uso
+
+L’articolo 5 della licenza CC BY-NC-SA 4.0 disciplina l’esclusione di garanzie e la
+limitazione di responsabilità nei limiti consentiti dalla legge applicabile.
+
+Si precisa che questo software è fornito nello stato in cui si trova (AS-IS) escludendo lo sviluppatore da qualsiasi responsabilità derivante dall'uso di questo software.
+
+Non è garantita l’assenza di errori, l’idoneità per uno specifico deposito
+né l’accettazione di una busta da parte degli uffici giudiziari.
+
+L’utilizzatore deve verificare i dati, i documenti e le firme, conservare
+le proprie copie e controllare le ricevute e gli esiti del deposito.
+I controlli locali e il collaudo non equivalgono all’accettazione del deposito.
+
+L'utilizzo del software comporta l'accettazione di licenza e accertenze d'uso. 
+
+Queste avvertenze integrano la licenza CC BY-NC-SA 4.0 escludendo invece e dichiaratamente ogni responsabilità degli sviluppatori di questo software.

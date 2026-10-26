@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <title>CTU PCT</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="shell" id="appShell" inert>
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark app-brand-icon" aria-hidden="true">
+          <img src="../../assets/app-icon-master.png" alt="" />
+        </div>
+        <div class="brand-copy">
+          <div class="brand-title-row">
+            <strong>CTU PCT</strong>
+            <button id="openAbout" class="about-trigger" type="button" aria-label="Informazioni su CTU PCT" title="Informazioni">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg>
+            </button>
+          </div>
+          <span>Redattore busta</span>
+        </div>
+      </div>
+      <nav class="workspace-switcher" aria-label="Funzioni">
+        <button class="workspace-nav active" type="button" data-workspace="depositWorkspace">
+          <span class="workspace-icon"><svg viewBox="0 0 24 24"><path d="M5 4h10l4 4v12H5z"/><path d="M15 4v5h5M8 13h8M8 17h6"/></svg></span>
+          <div><strong>Crea nuova busta</strong><small>Crea Atto.enc</small></div>
+        </button>
+        <button class="workspace-nav" type="button" data-workspace="readerWorkspace">
+          <span class="workspace-icon"><svg viewBox="0 0 24 24"><path d="M15.2 5.2 18.8 8.8M4 20l4.6-1 10.8-10.8a2.5 2.5 0 0 0-3.6-3.6L5 15.4 4 20Z"/></svg></span>
+          <div><strong>Visualizza firma (.p7m)</strong><small>Verifica ed estrai</small></div>
+        </button>
+      </nav>
+      <div class="sidebar-footer">
+          <button id="openSettings" class="sidebar-settings" type="button" title="Impostazioni">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-4V21a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 3 14H2.8v-4H3a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.6v-.2h4V3a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v4H21a1.7 1.7 0 0 0-1.6 1Z"/></svg>
+            <span>Impostazioni</span>
+          </button>
+      </div>
+    </aside>
+
+    <main class="content">
+      <div id="startupFeedback" class="startup-feedback pending" role="status" aria-live="polite" aria-busy="true">
+        <div id="startupMessage"><span class="diagnostic-spinner" aria-hidden="true"></span><span>Preparazione dei dati del PST…</span></div>
+        <button id="retryStartup" class="ghost-btn small-btn hidden" type="button">Riprova</button>
+        <div id="startupDetails" class="startup-details" data-debug-only></div>
+      </div>
+      <div id="depositWorkspace" class="workspace-view">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Generazione Atto.enc per deposito telematico</p>
+          <h1 id="depositHeading">Crea nuova busta</h1>
+        </div>
+        
+      </header>
+
+      <section class="card" id="procedureCard">
+        <div class="card-head">
+          <div><span class="section-kicker">STEP 01</span><h2>Procedimento</h2><p>Seleziona l’ufficio; codice e certificato vengono associati automaticamente.</p></div>
+          <div id="officeSource" class="source-badge">PST automatico</div>
+        </div>
+
+        <div class="form-grid procedure-grid">
+          <label class="field wide profile-field">
+            <span>Professionista / CTU</span>
+            <select id="professionalProfile">
+              <option value="">Nessun profilo configurato</option>
+            </select>
+            <small id="professionalProfileMeta">Gestisci i profili dalle Impostazioni.</small>
+          </label>
+
+          <label class="field wide office-field">
+            <span>Tribunale</span>
+            <div class="combo">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+              <input id="officeSearch" autocomplete="off" placeholder="Cerca un tribunale…" />
+              <button type="button" class="icon-btn mini" id="officeChevron" aria-label="Mostra uffici">
+                <svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg>
+              </button>
+              <div id="officeMenu" class="combo-menu hidden"></div>
+            </div>
+            <small id="officeMeta">Nessun ufficio selezionato</small>
+          </label>
+
+          <label class="field">
+            <span>Numero RG</span>
+            <input id="rg" inputmode="numeric" placeholder="Es. 12345" />
+          </label>
+          <label class="field compact-year">
+            <span>Anno</span>
+            <input id="year" inputmode="numeric" value="2026" placeholder="Es. 2026" />
+          </label>
+          <label class="field register-field">
+            <span>Registro</span>
+            <select id="register">
+              <option value="CC">Contenzioso civile</option>
+              <option value="LAV">Lavoro</option>
+              <option value="VG">Volontaria giurisdizione</option>
+            </select>
+          </label>
+          <label class="field wide role-field">
+            <span>Ruolo</span>
+            <select id="role">
+              <option value="Contenzioso">Generale degli affari civili contenziosi</option>
+              <option value="Speciale">Procedimenti speciali sommari</option>
+              <option value="Agraria">Controversie agrarie</option>
+            </select>
+          </label>
+          <label class="field deposit-type-field">
+            <span>Tipo deposito</span>
+            <select id="depositEvent">
+              <option value="depositoPerizia">Deposito perizia</option>
+              <option value="istanzaGenericaCTU">Istanza generica CTU</option>
+              <option value="istanzaLiquidazioneCTU">Istanza liquidazione CTU</option>
+              <option value="integrazionePerizia">Integrazione perizia</option>
+              <option value="richiestaProrogaTerminiPerizia">Richiesta proroga termini perizia</option>
+              <option value="AttoNonCodificato">Atto non codificato</option>
+              <option value="DepositoGiuramentoTelematico">Deposito giuramento telematico</option>
+            </select>
+          </label>
+          <label class="field grade-field">
+            <span>Grado del procedimento</span>
+            <select id="grade"><option value="Primo">Primo</option><option value="Secondo">Secondo</option></select>
+            <small>Promemoria nel riepilogo della busta.</small>
+          </label>
+          <label class="urgent-field"><input type="checkbox" id="urgent" /> <span>Deposito urgente</span></label>
+        </div>
+
+        <div class="references-section">
+          <div class="subsection-head"><div><strong>Riferimenti</strong><span>Facoltativi; puoi inserire più righe di testo.</span></div><button id="addReference" class="ghost-btn small-btn" type="button">Aggiungi riferimento</button></div>
+          <div id="referenceList"></div>
+        </div>
+
+        <div id="officeTechnical" class="technical-strip hidden"></div>
+      </section>
+
+      <section class="card" id="filesCard">
+        <div class="card-head">
+          <div><span class="section-kicker">STEP 02</span><h2>Documenti</h2><p>L’atto principale e DatiAtto.xml saranno sempre firmati. Sugli allegati scegli tu.</p></div>
+          <span id="fileCount" class="counter">0 allegati</span>
+        </div>
+
+        <div class="file-table">
+          <div class="file-row system-file" id="datiRow">
+            <div class="file-kind xml">XML</div>
+            <div class="file-copy"><strong id="datiName">DatiAtto.xml</strong><span id="datiStatus">Generato automaticamente prima della firma</span></div>
+            <div id="datiActionArea" class="dati-action-area"><span class="file-tag required">Firma obbligatoria</span></div>
+            <div id="datiSignatureSlot" class="signature-slot"></div>
+            <div class="lock-slot" title="File di sistema non modificabile">
+              <svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+            </div>
+          </div>
+
+          <div id="mainFileList"></div>
+          <button class="drop-zone" id="mainDrop" type="button">
+            <div class="drop-icon"><svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L8 8m4-4 4 4"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg></div>
+            <div><strong>Trascina qui l’atto principale</strong><span>PDF da firmare oppure PDF.p7m già firmato</span></div>
+          </button>
+        </div>
+
+        <div class="subsection-head"><div><strong>Allegati</strong><span>Seleziona “Firma” solo per quelli da sottoscrivere.</span></div></div>
+        <div id="attachmentList" class="file-table compact"></div>
+        <button class="drop-zone small" id="attachmentsDrop" type="button">
+          <div class="drop-icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div>
+          <div><strong>Aggiungi allegati</strong><span>Trascina più file o clicca per sceglierli</span></div>
+        </button>
+      </section>
+
+      <section class="card" id="signatureCard">
+        <div class="card-head">
+          <div><span class="section-kicker">STEP 03</span><h2>Firma Digitale</h2><p>Il provider firma l’atto, DatiAtto.xml e gli allegati selezionati.</p></div>
+          <label class="provider-select-wrap"><span>Provider</span><select id="signatureProvider"><option value="external">Firma esterna</option></select></label>
+        </div>
+
+        <div id="externalSignatureNotice" class="external-signature-notice hidden">
+          <div class="external-signature-icon"><svg viewBox="0 0 24 24"><path d="M15.2 5.2 18.8 8.8M4 20l4.6-1 10.8-10.8a2.5 2.5 0 0 0-3.6-3.6L5 15.4 4 20Z"/></svg></div>
+          <div><strong>Firma esterna selezionata</strong><span>Lo step 3 non è richiesto. Firma i documenti con il software che preferisci e carica i file .p7m nello step Documenti. Per DatiAtto.xml usa i comandi Esporta XML e Carica .p7m.</span></div>
+        </div>
+
+        <div class="signature-summary">
+          <div><span>Provider</span><strong id="providerSummary">Firma esterna</strong></div>
+          <div><span>Formato</span><strong>CAdES · .p7m</strong></div>
+          <div><span>Documenti da firmare</span><strong id="signCount">2 obbligatori</strong></div>
+          <button id="openSignModal" class="primary-btn" type="button">
+            <svg viewBox="0 0 24 24"><path d="M15.2 5.2 18.8 8.8M4 20l4.6-1 10.8-10.8a2.5 2.5 0 0 0-3.6-3.6L5 15.4 4 20Z"/></svg>
+            Firma documenti
+          </button>
+        </div>
+        <div class="inline-info"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg><span id="providerPrivacyInfo">Le credenziali personali e l’OTP restano solo in memoria per la singola operazione e non vengono salvati.</span></div>
+      </section>
+
+      <section class="card" id="envelopeCard">
+        <div class="card-head">
+          <div><span class="section-kicker">STEP 04</span><h2>Controllo e Generazione Busta</h2><p>Il preflight verifica documenti, firma, certificato ufficio, cifratura e dimensione.</p></div>
+          <span id="readiness" class="readiness pending"><span></span>Non pronta</span>
+        </div>
+        <div id="preflight" class="preflight-grid"></div>
+        <div class="form-grid delivery-grid">
+          <label class="field wide"><span>Nome busta</span><input id="envelopeName" maxlength="90" placeholder="Nome facoltativo della busta" /><small>Identifica la cartella di salvataggio e il suggerimento per l’oggetto PEC.</small></label>
+          <label class="field wide"><span>PEC del tribunale per il deposito</span><div class="path-input"><input id="deliveryPec" readonly placeholder="Seleziona un tribunale" /><button id="copyDeliveryPec" class="ghost-btn small-btn" type="button" disabled>Copia</button></div></label>
+          <label class="field wide"><span>Oggetto PEC suggerito</span><div class="path-input"><input id="deliverySubject" readonly placeholder="Seleziona il tribunale e compila il procedimento" /><button id="copyDeliverySubject" class="ghost-btn small-btn" type="button">Copia</button></div></label>
+        </div>
+        <button id="build" class="build-btn" disabled type="button">
+          <span><strong>Genera Atto.enc</strong><small>Salva la busta dopo i controlli locali</small></span>
+          <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+        <div id="result"></div>
+        <div class="local-envelope-test" data-debug-only>
+          <button id="testLocalEnvelope" class="ghost-btn" type="button">Collauda Atto.msg in locale</button>
+          <p>Usa un certificato di test, decifra una copia della busta e confronta tutti i file. Il risultato è solo per collaudo e non va depositato.</p>
+          <div id="localEnvelopeFeedback" class="hidden" role="status" aria-live="polite" aria-atomic="true"></div>
+        </div>
+      </section>
+
+      <details class="card tech-card" data-debug-only><summary>Dettagli tecnici del profilo</summary><pre id="profile"></pre></details>
+      </div>
+
+      <div id="readerWorkspace" class="workspace-view hidden">
+        <header class="topbar reader-topbar">
+          <div>
+            <p class="eyebrow">Strumenti firma digitale</p>
+            <h1>Visualizza firma (.p7m)</h1>
+            <p class="reader-subtitle">Verifica una firma CAdES, consulta i certificati ed estrai il documento originale.</p>
+          </div>
+          <div class="top-actions">
+            <button id="readerOpenSettings" class="settings-btn" type="button" title="Impostazioni">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-4V21a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 3 14H2.8v-4H3a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.6v-.2h4V3a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v4H21a1.7 1.7 0 0 0-1.6 1Z"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <section class="reader-intro" id="readerEmptyState">
+          <button class="reader-drop-zone" id="readerDrop" type="button">
+            <span class="reader-drop-icon"><svg viewBox="0 0 24 24"><path d="M15.2 5.2 18.8 8.8M4 20l4.6-1 10.8-10.8a2.5 2.5 0 0 0-3.6-3.6L5 15.4 4 20Z"/></svg></span>
+            <strong>Trascina qui un file .p7m</strong>
+            <span>oppure clicca per selezionarlo dal Mac</span>
+            <em>Il file viene verificato localmente e non viene caricato su server CTU PCT.</em>
+          </button>
+        </section>
+
+        <section id="readerResult" class="reader-result hidden">
+          <div class="reader-filebar">
+            <div class="reader-file-main">
+              <div id="readerFileKind" class="file-kind pdf">P7M</div>
+              <div><strong id="readerFileName">—</strong><span id="readerOriginalName">—</span></div>
+            </div>
+            <button id="readerChangeFile" class="ghost-btn" type="button">Apri altro file</button>
+          </div>
+
+          <div class="reader-grid">
+            <section class="reader-preview-card">
+              <div class="reader-panel-head"><div><span class="section-kicker">Documento originale</span><h2 id="readerContentTitle">Contenuto estratto</h2></div><span id="readerContentSize" class="counter">—</span></div>
+              <div id="readerPreview" class="reader-preview"></div>
+              <div class="reader-actions">
+                <button id="readerOpenOriginal" class="ghost-btn" type="button">Apri originale</button>
+                <button id="readerExtractOriginal" class="ghost-btn" type="button">Estrai originale…</button>
+                <button id="readerCopyWithoutRevocation" class="ghost-btn" type="button">Copia senza OCSP / CRL…</button>
+                <button id="readerUseMain" class="primary-btn compact-action" type="button">Usa come atto principale</button>
+                <button id="readerUseAttachment" class="ghost-btn" type="button">Aggiungi agli allegati</button>
+              </div>
+            </section>
+
+            <aside class="reader-verification-card">
+              <div class="verification-hero">
+                <span class="verification-check">✓</span>
+                <div><strong>Firma integra</strong><span id="readerSignatureCount">—</span></div>
+              </div>
+              <div class="reader-meta-list">
+                <div><span>File originale</span><strong id="readerMetaOriginal">—</strong></div>
+                <div><span>SHA‑256 contenuto</span><code id="readerMetaHash">—</code></div>
+                <div><span>Dimensione</span><strong id="readerMetaSize">—</strong></div>
+                <div><span>Dati di revoca incorporati</span><strong id="readerMetaRevocation">—</strong></div>
+              </div>
+              <div class="reader-integrity-note">La verifica viene eseguita localmente su integrità e struttura CAdES. La verifica online di revoca/OCSP/CRL non è ancora attiva.</div>
+              <div class="reader-signatures-head"><strong>Firme presenti</strong><span>Clicca per i dettagli</span></div>
+              <div id="readerSignatures" class="reader-signatures"></div>
+            </aside>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop license-backdrop" id="licenseModal" role="dialog" aria-modal="true" aria-labelledby="licenseTitle">
+    <div class="modal license-modal">
+      <div class="modal-head"><div><span class="section-kicker">Benvenuto in CTU PCT</span><h3 id="licenseTitle">Licenza e avvertenze d’uso</h3></div><button id="licenseAbout" class="link-button" type="button">Informazioni</button></div>
+      <div class="license-body" id="licenseBody" aria-busy="true">
+        <p class="license-intro">Prima di utilizzare l’app, leggi la licenza e le avvertenze. Il codice originale è distribuito con CC BY-NC-SA 4.0; i componenti di terze parti mantengono le proprie licenze.</p>
+        <p id="licenseAttribution" class="license-attribution">CC BY-NC-SA 4.0</p>
+        <pre id="licenseText" class="license-text" tabindex="0" aria-label="Testo integrale della licenza in italiano">Caricamento della licenza…</pre>
+        <details class="license-details"><summary>CC BY-NC-SA 4.0 - Testo ufficiale inglese</summary><pre id="licenseEnglishText" class="license-text" tabindex="0"></pre></details>
+        <details class="license-details" open><summary>Avvertenze d’uso</summary><pre id="licenseNotice" class="license-text notice-text" tabindex="0"></pre></details>
+        <label class="license-confirm"><input id="acceptLicense" type="checkbox" disabled /><span>Ho letto e accetto la licenza CC BY-NC-SA 4.0 e le avvertenze d’uso, compreso l’articolo 5 sull’esclusione di garanzie e la limitazione di responsabilità.</span></label>
+        <p id="licenseFeedback" class="license-feedback" role="status" aria-live="polite">Caricamento dei termini…</p>
+      </div>
+      <div class="license-actions"><button id="declineLicense" class="ghost-btn" type="button">Esci</button><button id="continueLicense" class="modal-primary" type="button" disabled>Accetta e continua</button></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="signModal" role="dialog" aria-modal="true" aria-labelledby="signModalTitle">
+    <div class="modal sign-modal">
+      <div class="modal-head">
+        <div><span class="modal-provider" id="modalProviderBrand"><span class="aruba-dot">A</span> Aruba Remote Signing Server</span><h3 id="signModalTitle">Firma digitale</h3></div>
+        <button class="icon-btn" data-close="signModal" aria-label="Chiudi"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </div>
+      <div id="signModalBody"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="signatureDetailsModal" role="dialog" aria-modal="true">
+    <div class="modal details-modal">
+      <div class="modal-head"><div><span class="section-kicker">Firma digitale</span><h3>Dettagli firma</h3></div><button class="icon-btn" data-close="signatureDetailsModal" aria-label="Chiudi"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+      <div id="signatureDetailsBody"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="aboutModal" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+    <div class="modal about-modal">
+      <div class="modal-head">
+        <div><span class="section-kicker">Informazioni</span><h3 id="aboutTitle">CTU PCT</h3></div>
+        <button class="icon-btn" data-close="aboutModal" aria-label="Chiudi"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </div>
+      <div class="about-body">
+        <div class="about-hero">
+          <div class="about-app-mark"><img src="../../assets/app-icon-master.png" alt="" /></div>
+          <div><strong>CTU PCT</strong><span>Redattore e verificatore PCT per CTU</span></div>
+        </div>
+        <dl class="about-facts">
+          <div><dt>Versione</dt><dd id="aboutVersion">—</dd></div>
+          <div><dt>Ultimo aggiornamento</dt><dd id="aboutUpdated">—</dd></div>
+          <div><dt>Autore</dt><dd id="aboutAuthor">Dr. Pietro Cinaglia, Ph.D.</dd></div>
+          <div><dt>Licenza d’uso</dt><dd id="aboutLicense">CC BY-NC-SA 4.0</dd></div>
+        </dl>
+        <p id="aboutSource" class="about-source">CTU PCT — progetto originale del Dr. Pietro Cinaglia, Ph.D.</p>
+        <details class="license-details" open><summary>Licenza d’uso CC BY-NC-SA 4.0 · testo integrale italiano</summary><pre id="aboutLicenseText" class="license-text"></pre></details>
+        <details class="license-details"><summary>Testo ufficiale inglese</summary><pre id="aboutEnglishLicenseText" class="license-text"></pre></details>
+        <details class="license-details"><summary>Avvertenze d’uso e software AS-IS</summary><pre id="aboutUsageNotice" class="license-text"></pre></details>
+        <button id="openLicenseSource" class="link-button" type="button">Consulta la licenza sul sito Creative Commons</button>
+        <div class="about-license-row">
+          <div><strong>Componenti e software di terze parti</strong><span>Consulta le condizioni e i notice delle librerie e dei runtime utilizzati.</span></div>
+          <button id="openLicenses" class="link-button" type="button">Licenze</button>
+        </div>
+        <div class="about-footer">© <span id="aboutCopyrightYear">2026</span> <span id="aboutCopyrightAuthor">Dr. Pietro Cinaglia, Ph.D.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal settings-modal">
+      <div class="modal-head">
+        <div><span class="section-kicker">Configurazione</span><h3 id="settingsTitle">Impostazioni</h3></div>
+        <button class="icon-btn" data-close="settingsModal" aria-label="Chiudi"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </div>
+      <div class="settings-body">
+        <section class="settings-section profiles-settings-section">
+          <div class="settings-section-head">
+            <div><span class="settings-logo profile-logo">CTU</span><div><strong>Profili professionista / CTU</strong><small>Anagrafica riutilizzabile negli schemi PCT</small></div></div>
+            <button id="newProfessionalProfile" class="ghost-btn" type="button">+ Nuovo profilo</button>
+          </div>
+          <div class="settings-note strong-note">Il profilo segue il tipo anagrafico CTU richiamato dagli schemi ministeriali. <strong>Cognome</strong> e <strong>codice fiscale</strong> sono obbligatori; nome e indirizzo sono facoltativi. L’indirizzo, se usato, deve essere completo.</div>
+          <div class="settings-note">I profili sono salvati su questo Mac e conservati tra gli avvii, anche dopo aver eliminato e reinstallato l’app. Una prima configurazione senza dati precedenti parte con l’elenco vuoto. Puoi rimuovere un profilo con il pulsante Elimina.</div>
+          <div id="professionalProfilesList" class="profiles-list"></div>
+          <div id="professionalProfileEditor" class="profile-editor hidden">
+            <input id="profileId" type="hidden" />
+            <div class="profile-editor-head"><div><strong id="profileEditorTitle">Nuovo profilo</strong><small>I campi contrassegnati con * sono obbligatori.</small></div></div>
+            <div class="modal-grid three profile-main-grid">
+              <label class="modal-field"><span>Cognome *</span><input id="profileSurname" autocomplete="family-name" placeholder="Inserisci il cognome" /></label>
+              <label class="modal-field"><span>Nome <em>facoltativo</em></span><input id="profileName" autocomplete="given-name" placeholder="Inserisci il nome" /></label>
+              <label class="modal-field"><span>Codice fiscale *</span><input id="profileFiscalCode" maxlength="16" autocomplete="off" placeholder="Inserisci il codice fiscale" /></label>
+            </div>
+            <details class="advanced-settings profile-address">
+              <summary>Indirizzo facoltativo</summary>
+              <div class="advanced-settings-body">
+                <div class="settings-note">Il blocco indirizzo è facoltativo. Se compili anche un solo campo, devono essere valorizzati tutti i campi del blocco.</div>
+                <div class="modal-grid">
+                  <label class="modal-field"><span>Via / indirizzo</span><input id="profileStreet" autocomplete="street-address" placeholder="Inserisci via e numero civico" /></label>
+                  <label class="modal-field"><span>CAP</span><input id="profileZip" autocomplete="postal-code" placeholder="Inserisci il CAP" /></label>
+                </div>
+                <div class="modal-grid three">
+                  <label class="modal-field"><span>Località</span><input id="profileCity" autocomplete="address-level2" placeholder="Inserisci la località" /></label>
+                  <label class="modal-field"><span>Provincia</span><input id="profileProvince" maxlength="3" autocomplete="address-level1" placeholder="Es. RM" /></label>
+                  <label class="modal-field"><span>Nazione</span><input id="profileCountry" placeholder="Es. IT" autocomplete="country" /></label>
+                </div>
+              </div>
+            </details>
+            <div id="profileEditorError" class="modal-error hidden"></div>
+            <div class="profile-editor-actions"><button id="cancelProfessionalProfile" class="ghost-btn" type="button">Annulla</button><button id="saveProfessionalProfile" class="modal-primary" type="button">Salva profilo</button></div>
+          </div>
+        </section>
+
+        <section class="settings-section" data-debug-only>
+          <div class="settings-section-head"><div><span class="settings-logo pst-logo">PST</span><div><strong>Catalogo PST</strong><small>Automatico · area pubblica + cache locale</small></div></div><span id="pstStatus" class="connection-status">Non testato</span></div>
+          <div class="settings-note strong-note">Nessuna configurazione richiesta al CTU. L’app cerca gli uffici nell’area pubblica PST, scarica il certificato di cifratura dell’ufficio selezionato e conserva una cache locale per i momenti offline.</div>
+          <div id="pstCatalogActions" class="settings-actions" aria-busy="false"><button id="testPst" class="ghost-btn" type="button">Verifica PST</button><button id="refreshPst" class="ghost-btn" type="button">Aggiorna catalogo</button></div>
+          <div id="pstOperationFeedback" class="pst-operation-feedback hidden" role="status" aria-live="polite" aria-atomic="true"></div>
+          <details class="advanced-settings pst-diagnostics-panel">
+            <summary>Diagnostica PST</summary>
+            <div class="advanced-settings-body pst-diagnostics-body">
+              <div class="settings-note">Esegue controlli separati su DNS, HTTPS/TLS, struttura della pagina pubblica, elenco Tribunali, certificato di cifratura e fallback SOAP/mTLS. Il report non include password, PIN, OTP o altri segreti.</div>
+              <div class="settings-actions"><button id="runPstDiagnostics" class="ghost-btn" type="button">Esegui diagnostica</button><button id="exportPstDiagnostics" class="ghost-btn" type="button" disabled>Esporta report TXT</button></div>
+              <div id="pstDiagnosticsResult" class="pst-diagnostics-result" aria-live="polite"><div class="diagnostic-empty">Nessuna diagnostica eseguita.</div></div>
+            </div>
+          </details>
+          <details class="advanced-settings">
+            <summary>Fallback tecnico SOAP/mTLS</summary>
+            <div class="advanced-settings-body">
+              <label class="modal-field"><span>Endpoint CatalogoServiziBeanService</span><input id="pstEndpoint" placeholder="Opzionale · proxy software house" /></label>
+              <div class="modal-grid">
+                <label class="modal-field"><span>Certificato client .p12 / .pfx</span><div class="path-input"><input id="pstP12" readonly placeholder="Non configurato"/><button id="pickPstP12" type="button" class="ghost-btn small-btn">Scegli</button></div></label>
+                <label class="modal-field"><span>Password P12</span><input id="pstP12Password" type="password" placeholder="Lascia vuoto per mantenere quella salvata" /></label>
+              </div>
+              <div class="settings-note">Usato soltanto se l’area pubblica non è disponibile e il proxy è stato configurato.</div>
+            </div>
+          </details>
+        </section>
+
+        <section class="settings-section">
+          <div class="settings-section-head"><div><span class="settings-logo pst-logo">XSD</span><div><strong>Schemi ministeriali CTU</strong><small>Validazione locale di DatiAtto.xml</small></div></div><span id="schemaStatus" class="connection-status">Non caricati</span></div>
+          <div class="settings-note">L’app include gli schemi ministeriali CTU di maggio 2026. Puoi aggiornarli manualmente importando lo ZIP scaricato dal PST o <code>sicid_v2/Professionista.xsd</code> nella cartella completa degli schemi. Gli schemi importati restano selezionati ai successivi avvii.</div>
+          <div class="settings-actions"><button id="importSchemas" class="ghost-btn" type="button">Importa da file…</button></div>
+          <div id="schemaFeedback" class="settings-note" role="status" aria-live="polite">XSD ministeriali non caricati.</div>
+          <div id="schemaDetails" class="settings-note" data-debug-only></div>
+        </section>
+
+        <details class="provider-config-panel advanced-settings">
+          <summary>
+            <span class="provider-config-summary-copy">
+              <span class="provider-config-summary-icon">✒</span>
+              <span><strong>Configurazione Provider di Firma Remota</strong><small>Aruba · InfoCert · Namirial · configurazione API avanzata</small></span>
+            </span>
+            <span class="provider-config-summary-hint">Mostra</span>
+          </summary>
+          <div class="provider-config-body">
+            <div class="settings-note strong-note provider-standard-note"><strong>Standardizzazione CSC.</strong> L’architettura dell’app è predisposta per usare Cloud Signature Consortium (CSC) come protocollo preferenziale quando il provider espone un endpoint CSC abilitato per l’applicazione. Gli adapter proprietari restano disponibili come fallback per compatibilità.</div>
+
+            <section class="settings-section provider-inner-section">
+              <div class="settings-section-head"><div><span class="settings-logo aruba-dot">A</span><div><strong>Aruba</strong><small>Firma remota · CSC quando disponibile, ARSS come fallback</small></div></div><div class="provider-settings-actions"><label class="provider-activation"><input id="arubaEnabled" type="checkbox" data-provider-toggle="aruba" /><span>Attiva</span></label><span id="arssStatus" data-debug-only class="connection-status">Non testato</span></div></div>
+              <fieldset id="arubaConfig" class="provider-fields hidden" aria-label="Configurazione Aruba" disabled>
+              <label class="modal-field"><span>Endpoint ArubaSignService</span><input id="arssEndpoint" placeholder="https://…/ArubaSignService/ArubaSignService" /></label>
+              <div class="modal-grid three">
+                <label class="modal-field"><span>Dominio OTP (typeOtpAuth)</span><input id="arssDomain" placeholder="Dominio OTP fornito da Aruba" /></label>
+                <label class="modal-field"><span>Cert ID</span><input id="arssCertId" value="AS0" placeholder="Es. AS0" /></label>
+                <label class="modal-field"><span>HSM</span><input id="arssHsm" value="cosign" placeholder="Es. cosign" /></label>
+              </div>
+              <div class="settings-note">ARSS resta disponibile come adapter di compatibilità finché non è configurato e collaudato un endpoint CSC Aruba utilizzabile dall’app.</div>
+              <div class="settings-actions" data-debug-only><button id="testArss" class="ghost-btn" type="button">Test Aruba</button></div>
+              </fieldset>
+            </section>
+
+            <section class="settings-section provider-inner-section">
+              <div class="settings-section-head"><div><span class="settings-logo infocert-logo">i</span><div><strong>InfoCert</strong><small>Firma remota · CSC quando disponibile, Sign API come fallback</small></div></div><div class="provider-settings-actions"><label class="provider-activation"><input id="infocertEnabled" type="checkbox" data-provider-toggle="infocert" /><span>Attiva</span></label><span id="infocertStatus" data-debug-only class="connection-status">Non testato</span></div></div>
+              <fieldset id="infocertConfig" class="provider-fields hidden" aria-label="Configurazione InfoCert" disabled>
+              <label class="modal-field"><span>Base URL Sign API</span><input id="infocertBaseUrl" placeholder="https://api.infocert.digital/signature/v1" /></label>
+              <label class="modal-field"><span>OAuth token URL</span><input id="infocertTokenUrl" placeholder="URL fornito con l’abilitazione API" /></label>
+              <div class="modal-grid">
+                <label class="modal-field"><span>Client ID applicazione</span><input id="infocertClientId" autocomplete="off" placeholder="Client ID fornito da InfoCert" /></label>
+                <label class="modal-field"><span>Client secret</span><input id="infocertClientSecret" type="password" placeholder="Lascia vuoto per mantenere quello salvato" /></label>
+              </div>
+              <div class="modal-grid">
+                <label class="modal-field"><span>Application ID</span><input id="infocertApplicationId" value="ctu-pct-desktop" placeholder="ID dell’applicazione" /></label>
+                <label class="modal-field"><span>Autenticatore preferito</span><select id="infocertAuthType"><option value="OTPS">OTP software</option><option value="SMSP">OTP SMS</option><option value="EMAIL">OTP e-mail</option><option value="PUSH">Push</option></select></label>
+              </div>
+              <div class="settings-note">Le credenziali OAuth identificano la nostra applicazione; User ID, PIN e OTP del CTU non vengono memorizzati.</div>
+              <div class="settings-actions" data-debug-only><button id="testInfocert" class="ghost-btn" type="button">Test InfoCert</button></div>
+              </fieldset>
+            </section>
+
+            <section class="settings-section provider-inner-section">
+              <div class="settings-section-head"><div><span class="settings-logo namirial-logo">N</span><div><strong>Namirial</strong><small>Firma remota · CSC quando disponibile, SWS come fallback</small></div></div><div class="provider-settings-actions"><label class="provider-activation"><input id="namirialEnabled" type="checkbox" data-provider-toggle="namirial" /><span>Attiva</span></label><span id="namirialStatus" data-debug-only class="connection-status">Non testato</span></div></div>
+              <fieldset id="namirialConfig" class="provider-fields hidden" aria-label="Configurazione Namirial" disabled>
+              <label class="modal-field"><span>Base URL SWS REST</span><input id="namirialBaseUrl" placeholder="https://…/SignEngineWeb/rest" /></label>
+              <div class="modal-grid">
+                <label class="modal-field"><span>Hash</span><select id="namirialHash"><option value="SHA256">SHA-256</option><option value="SHA384">SHA-384</option><option value="SHA512">SHA-512</option></select></label>
+                <label class="modal-field"><span>Livello CAdES</span><select id="namirialLevel"><option value="B">B</option><option value="T">T</option></select></label>
+              </div>
+              <div class="settings-note">L’utente usa il proprio certificato di firma remoto Namirial, PIN/password e OTP. SWS resta il fallback finché non è configurato un endpoint CSC collaudato.</div>
+              <div class="settings-actions" data-debug-only><button id="testNamirial" class="ghost-btn" type="button">Test Namirial</button></div>
+              </fieldset>
+            </section>
+          </div>
+        </details>
+        <section class="settings-section debug-settings">
+          <label class="debug-toggle"><input id="debugMode" type="checkbox" /><span><strong>Debug mode</strong><small>Mostra catalogo tecnico PST, diagnostica e strumenti di collaudo.</small></span></label>
+        </section>
+      </div>
+      <div class="settings-footer"><button class="ghost-btn" data-close="settingsModal">Annulla</button><button id="saveSettings" class="modal-primary">Salva impostazioni</button></div>
+    </div>
+  </div>
+
+  <script src="../core/signer-consistency.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

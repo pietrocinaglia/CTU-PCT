@@ -1,0 +1,52 @@
+{
+  "signing": {
+    "defaultProvider": "external"
+  },
+  "pst": {
+    "mode": "auto",
+    "publicEnabled": true,
+    "publicUrl": "https://servizipst.giustizia.it/PST/it/pst_2_4.wp",
+    "publicTimeoutMs": 20000,
+    "cacheHours": 24,
+    "endpoint": "",
+    "namespace": "http://www.giustizia.it/serviziTelematici/serviziGenerici",
+    "clientP12Path": "",
+    "clientP12Passphrase": "",
+    "clientCertPath": "",
+    "clientKeyPath": ""
+  },
+  "arss": {
+    "enabled": false,
+    "mode": "real",
+    "endpoint": "",
+    "namespace": "http://arubasignservice.arubapec.it/",
+    "certID": "AS0",
+    "typeHSM": "cosign",
+    "typeOtpAuth": "",
+    "transport": "BYNARYNET"
+  },
+  "infocert": {
+    "enabled": false,
+    "mode": "real",
+    "baseUrl": "https://api.infocert.digital/signature/v1",
+    "tokenUrl": "",
+    "clientId": "",
+    "clientSecret": "",
+    "scope": "",
+    "applicationId": "ctu-pct-desktop",
+    "preferredAuthType": "OTPS",
+    "challengeScope": "sign",
+    "signatureLevel": "BASELINE-B",
+    "packaging": "ENVELOPING"
+  },
+  "namirial": {
+    "enabled": false,
+    "mode": "real",
+    "baseUrl": "",
+    "hashAlgorithm": "SHA256",
+    "level": "B",
+    "withTimestamp": false,
+    "detached": false
+  },
+  "debugMode": false
+}

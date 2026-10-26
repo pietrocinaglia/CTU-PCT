@@ -1,0 +1,21 @@
+{
+  "source": {
+    "professionista": "sicid_v2/Professionista.xsd",
+    "anagraficaType": "CTU extends Soggetto",
+    "notes": "Professionista.xsd / DepositoSemplice non richiede direttamente dati anagrafici del CTU; questo profilo mappa il tipo anagrafico CTU riusabile dove richiesto dagli schemi."
+  },
+  "fields": [
+    { "key": "surname", "xsd": "Soggetto/cognome", "label": "Cognome", "required": true },
+    { "key": "name", "xsd": "Soggetto/nome", "label": "Nome", "required": false },
+    { "key": "fiscalCode", "xsd": "Soggetto/codiceFiscale", "label": "Codice fiscale", "required": true },
+    { "key": "address", "xsd": "CTU/indirizzo", "label": "Indirizzo", "required": false, "allOrNothing": true,
+      "children": [
+        { "key": "street", "xsd": "Indirizzo/via", "label": "Via" },
+        { "key": "zip", "xsd": "Indirizzo/cap", "label": "CAP" },
+        { "key": "city", "xsd": "Indirizzo/localita", "label": "Località" },
+        { "key": "province", "xsd": "Indirizzo/provincia", "label": "Provincia" },
+        { "key": "country", "xsd": "Indirizzo/nazione", "label": "Nazione" }
+      ]
+    }
+  ]
+}

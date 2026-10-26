@@ -1,0 +1,149 @@
+CTU PCT — LICENZE E NOTICE DEI COMPONENTI
+Versione documento: 1.0
+Ultimo aggiornamento: 2026
+Autore applicazione: Dr. Pietro Cinaglia, Ph.D.
+
+Questo documento raccoglie le licenze dei principali componenti software
+utilizzati per sviluppare o distribuire CTU PCT.
+
+La licenza d'uso di CTU PCT è separata dalle licenze dei componenti di terze
+parti ed è denominata: "CC BY-NC-SA 4.0", limitatamente al codice e alle risorse originali.
+Le licenze dei componenti qui elencati restano applicabili ai componenti..
+
+===============================================================================
+1. ELECTRON 44.5.1
+===============================================================================
+Progetto: Electron
+Sito del progetto: https://www.electronjs.org/
+Licenza: MIT License
+Uso in CTU PCT: runtime desktop distribuito con l'applicazione.
+
+MIT License
+
+Copyright (c) Electron contributors
+Copyright (c) 2013-2020 GitHub Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+===============================================================================
+2. @ELECTRON/PACKAGER 20.3.0
+===============================================================================
+Progetto: @electron/packager
+Sito del progetto: https://github.com/electron/packager
+Fonte della licenza: https://github.com/electron/packager/blob/v20.3.0/LICENSE
+Licenza: BSD 2-Clause License
+Uso in CTU PCT: strumento utilizzato esclusivamente in fase di build per
+creare il bundle macOS Universal. Non costituisce una dipendenza runtime.
+
+Copyright (c) 2015 Max Ogden and other contributors
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+* Redistributions of source code must retain the above copyright notice, this
+  list of conditions and the following disclaimer.
+* Redistributions in binary form must reproduce the above copyright notice,
+  this list of conditions and the following disclaimer in the documentation
+  and/or other materials provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+===============================================================================
+3. COMPONENTI INCLUSI NEL RUNTIME ELECTRON
+===============================================================================
+Electron incorpora Chromium, Node.js, V8 e numerose librerie di terze parti.
+La build macOS di CTU PCT aggiunge automaticamente in coda a questo documento
+i notice completi forniti dalla distribuzione Electron nel file
+LICENSES.chromium.html. Tale appendice è generata in fase di build e contiene
+le attribuzioni e i testi di licenza distribuiti con quella specifica versione
+di Electron/Chromium.
+
+Tra i componenti del runtime rientrano, a titolo informativo, Chromium,
+Node.js, V8, ICU e ulteriori librerie incluse nella distribuzione Electron.
+Per i testi e le attribuzioni completi fa fede l'appendice generata dalla
+build a partire dai notice originali di Electron.
+
+===============================================================================
+4. OPENSSL / IMPLEMENTAZIONE COMPATIBILE DISPONIBILE SUL SISTEMA
+===============================================================================
+CTU PCT invoca un eseguibile "openssl" disponibile nel sistema per alcune
+operazioni CMS/CAdES, X.509 e di cifratura della busta. Tale eseguibile NON è
+incluso né redistribuito da CTU PCT in questa versione.
+
+Il programma cerca, in ordine, percorsi di sistema come /usr/bin/openssl,
+/opt/homebrew/bin/openssl, /usr/local/bin/openssl e il comando "openssl" nel
+PATH. Il software effettivamente utilizzato e la relativa licenza dipendono
+dall'installazione presente sul computer dell'utente (ad esempio OpenSSL o
+un'implementazione compatibile fornita dal sistema).
+
+===============================================================================
+5. API E SERVIZI ESTERNI
+===============================================================================
+CTU PCT può interoperare con servizi esterni, tra cui:
+- Portale dei Servizi Telematici / Catalogo PST del Ministero della Giustizia;
+- Aruba Remote Signing Server (ARSS);
+- InfoCert Sign API;
+- Namirial Signing Web Services (SWS).
+
+Questi servizi non sono componenti software incorporati nell'app e restano
+soggetti alle rispettive condizioni contrattuali, termini di servizio e
+licenze dei relativi fornitori.
+
+===============================================================================
+6. RISORSE MINISTERIALI E SORGENTI DEL RUNTIME
+===============================================================================
+Gli XSD ministeriali inclusi e le fixture di pagine PST mantengono i diritti
+e le condizioni della fonte ministeriale. Non sono rilicenziati in CC.
+Fonte: https://pst.giustizia.it/PST/it/paginadettaglio.page?contentId=ACC4871
+
+I notice completi del runtime includono componenti con licenze differenti,
+tra cui MIT/BSD, LGPL e MPL. La licenza CC del codice CTU PCT non limita
+i diritti di uso, modifica o redistribuzione di quei componenti.
+Electron resta un runtime separato; il codice applicativo è in app.asar.
+Il runtime è distribuito senza modifiche al suo codice. Le localizzazioni
+non necessarie vengono rimosse dalla build.
+
+Sorgenti Electron della versione bloccata nel package-lock:
+https://github.com/electron/electron/tree/v44.5.1
+Istruzioni per recuperare la revisione corrispondente delle dipendenze:
+https://www.electronjs.org/docs/latest/development/build-instructions-gn
+Revisioni Chromium/Node.js: file DEPS della corrispondente versione Electron.
+Chromium include codice FFmpeg soggetto a LGPL e altri componenti soggetti
+a MPL; si applicano i loro notice e obblighi di accesso ai sorgenti.
+La futura distribuzione dei binari richiede i sorgenti corrispondenti e
+le modalità di disponibilità richieste dalle singole licenze. Il semplice
+collegamento al repository non sostituisce tali obblighi quando la licenza
+richiede una distribuzione o un’offerta dei sorgenti.
+
+===============================================================================
+APPENDICE AUTOMATICA DELLA BUILD
+===============================================================================
+Nella CTU PCT.app distribuita, subito dopo questa riga viene aggiunto il testo
+completo dei notice di terze parti contenuto nella distribuzione Electron
+(LICENSES.chromium.html), convertito in testo semplice durante la build.

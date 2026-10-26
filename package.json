@@ -1,0 +1,24 @@
+{
+  "name": "ctu-pct-desktop",
+  "version": "0.20.0",
+  "private": true,
+  "description": "CTU PCT desktop prototype with CTU profiles, automatic PST catalog, remote signing providers, external signing, CAdES viewer, CSC-ready provider architecture and collapsed provider settings",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test",
+    "test:envelope": "node scripts/collaudo-busta.cjs",
+    "check": "node --check src/main.js && node --check src/preload.js && node --check src/core/pct.js && node --check src/core/envelope-local.js && node --check src/profiles/store.js && node --check src/net/system-ca.js && node --check src/net/soap.js && node --check src/net/http.js && node --check src/providers/csc.js && node --check src/providers/arss.js && node --check src/providers/infocert.js && node --check src/providers/namirial.js && node --check src/providers/signing.js && node --check src/providers/pst-catalog.js && node --check src/providers/pst-trace.js && node --check src/renderer/app.js && node --check scripts/collaudo-busta.cjs && node --check src/core/cms-pct.js && node --check src/core/xml-schema.js && node --check scripts/valida-datiatto.cjs && node --check src/core/bundled-schemas.js && node --check src/core/startup-data.js && node --check src/core/license.js && node --check src/core/signer-consistency.js",
+    "package:mac:universal:light": "bash ./build-mac-universal-light.command",
+    "test:xml": "node scripts/valida-datiatto.cjs"
+  },
+  "devDependencies": {
+    "electron": "44.5.1",
+    "@electron/packager": "20.3.0"
+  },
+  "author": "Dr. Pietro Cinaglia, Ph.D.",
+  "license": "CC-BY-NC-SA-4.0",
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

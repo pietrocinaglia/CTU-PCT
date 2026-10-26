@@ -1,0 +1,52 @@
+'use strict';
+const { contextBridge, ipcRenderer, webUtils } = require('electron');
+contextBridge.exposeInMainWorld('ctuPct', {
+  getProfile: () => ipcRenderer.invoke('profile:get'),
+  getAppInfo: () => ipcRenderer.invoke('app:info'),
+  getLicenseState: () => ipcRenderer.invoke('license:state'),
+  acceptLicense: payload => ipcRenderer.invoke('license:accept', payload),
+  quit: () => ipcRenderer.invoke('app:quit'),
+  openLicenseSource: () => ipcRenderer.invoke('app:open-license-source'),
+  onAboutRequested: callback => {
+    const listener = () => callback();
+    ipcRenderer.on('app:show-about', listener);
+    return () => ipcRenderer.removeListener('app:show-about', listener);
+  },
+  openLicenses: () => ipcRenderer.invoke('app:open-licenses'),
+  getProfessionalProfileSchema: () => ipcRenderer.invoke('professional-profiles:schema'),
+  listProfessionalProfiles: () => ipcRenderer.invoke('professional-profiles:list'),
+  saveProfessionalProfile: payload => ipcRenderer.invoke('professional-profiles:save', payload),
+  deleteProfessionalProfile: id => ipcRenderer.invoke('professional-profiles:delete', id),
+  getSettings: () => ipcRenderer.invoke('settings:get'),
+  saveSettings: payload => ipcRenderer.invoke('settings:save', payload),
+  setDebugMode: enabled => ipcRenderer.invoke('settings:debug-mode', enabled),
+  getStartupData: () => ipcRenderer.invoke('startup:data'),
+  refreshStartupData: () => ipcRenderer.invoke('startup:refresh'),
+  pickFiles: opts => ipcRenderer.invoke('file:pick', opts),
+  pstHealth: () => ipcRenderer.invoke('pst:health'),
+  pstDiagnostics: () => ipcRenderer.invoke('pst:diagnostics'),
+  exportPstDiagnostics: text => ipcRenderer.invoke('pst:diagnostics-export', { text }),
+  listOffices: (query, force = false) => ipcRenderer.invoke('office:list', { query, force }),
+  resolveOffice: office => ipcRenderer.invoke('office:resolve', office),
+  generateTempXml: caseData => ipcRenderer.invoke('xml:generate-temp', caseData),
+  inspectSignature: (path, requirePdf = false) => ipcRenderer.invoke('signature:inspect', { path, requirePdf }),
+  copyWithoutRevocation: path => ipcRenderer.invoke('signature:copy-without-revocation', { path }),
+  getSchemaStatus: () => ipcRenderer.invoke('schema:status'),
+  importSchemas: () => ipcRenderer.invoke('schema:import'),
+  copyText: text => ipcRenderer.invoke('clipboard:copy-text', text),
+  readCades: path => ipcRenderer.invoke('cades:read', { path }),
+  previewExtracted: path => ipcRenderer.invoke('cades:preview', { path }),
+  openLocalFile: path => ipcRenderer.invoke('file:open-local', { path }),
+  saveLocalCopy: (path, suggestedName) => ipcRenderer.invoke('file:save-copy', { path, suggestedName }),
+  compareFiles: (pathA, pathB) => ipcRenderer.invoke('file:compare', { pathA, pathB }),
+  signerHealth: provider => ipcRenderer.invoke('signer:health', { provider }),
+  createSigningSession: provider => ipcRenderer.invoke('signer:session-create', { provider }),
+  signerPrepare: (provider, payload) => ipcRenderer.invoke('signer:prepare', { provider, payload }),
+  signerChallenge: (provider, payload) => ipcRenderer.invoke('signer:challenge', { provider, payload }),
+  signerListOtps: (provider, payload) => ipcRenderer.invoke('signer:otp-list', { provider, payload }),
+  signerSendOtp: (provider, payload) => ipcRenderer.invoke('signer:otp-send', { provider, payload }),
+  signerSignBatch: (provider, payload) => ipcRenderer.invoke('signer:sign-batch', { provider, payload }),
+  buildEnvelope: payload => ipcRenderer.invoke('envelope:build', payload),
+  testLocalEnvelope: () => ipcRenderer.invoke('envelope:test-local'),
+  filePath: file => webUtils.getPathForFile(file)
+});
