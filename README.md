@@ -1,5 +1,8 @@
 # CTU PCT Desktop 0.20 — macOS Universal
 
+FASE DI SVILUPPO: Prototipo (non si garantisce funzionamento, efficacia ed efficienza, ne altre qualità).
+-------------
+
 CTU PCT genera `Atto.enc` per il deposito telematico dei CTU e permette
 la visualizzazione e la verifica di firme CAdES `.p7m`.
 
@@ -116,3 +119,7 @@ Per creare il DMG da una .app già compilata usare
 `bash ./build-mac-dmg.command --use-existing-app`. La disposizione delle
 icone è inclusa nei metadati Finder, senza dipendenze aggiuntive per
 l’esecuzione dello script. Dettagli in `docs/DMG.md`.
+
+# Note
+Progetto progettato dall'autore e supportato nella fase implementativa da Codex (ChatGPT).
+Il software è gratuito e fornito open-source come da licenza, nasce a scopo di prototipo e non offre alcuna garanzia sulla funzionalità, efficacia ed efficienza.
